@@ -713,9 +713,47 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "operator": "and",
+        "operands": [
+          {
+            "type": "timing-is",
+            "parameters": {
+              "timing": "after-unit-resolves-attacks"
+            }
+          },
+          {
+            "type": "target-has-keyword",
+            "parameters": {
+              "keyword": "INFANTRY"
+            }
+          }
+        ]
+      },
+      "effect": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "stat-modifier",
+            "target": "defender",
+            "modifier": {
+              "stat": "M",
+              "operation": "subtract",
+              "value": 2
+            }
+          },
+          {
+            "type": "roll-modifier",
+            "target": "defender",
+            "modifier": {
+              "roll": "charge",
+              "operation": "subtract",
+              "value": 2
+            }
+          }
+        ]
+      }
     },
     "scope": {
       "range": "unit",
@@ -725,8 +763,7 @@
       "sorcerer"
     ],
     "ability_type": "unit",
-    "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "behavior": "passive"
   },
   {
     "ability_id": "twisted-sorceries-psychic",
@@ -1463,9 +1500,12 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "objective-control-modifier",
+      "target": "enemy-within-aura",
+      "modifier": {
+        "operation": "subtract",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
@@ -1476,7 +1516,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Aura debuff: enemy units near the bearer subtract 1 from the Objective Control characteristic. The 3\" radius and the VEHICLE exclusion are not encoded structurally (carried by the within-aura target, with no keyword-exclusion gate)."
   },
   {
     "ability_id": "deadly-demise-1",
@@ -2133,9 +2173,26 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "Daemonforge (standard or overcharged)",
+      "options": [
+        {
+          "type": "re-roll",
+          "target": "unit",
+          "modifier": {
+            "roll": "wound",
+            "subset": "ones"
+          }
+        },
+        {
+          "type": "re-roll",
+          "target": "unit",
+          "modifier": {
+            "roll": "wound",
+            "subset": "all-failures"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -2146,7 +2203,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Granted on making a Dark Pact. First option models standard Daemonforge (re-roll Wound rolls of 1); second models the once-per-battle overcharge (re-roll any Wound roll). The Dark Pact trigger, the once-per-battle limit, and the increased mortal-wound penalty on a failed Leadership test are not encoded."
   },
   {
     "ability_id": "scuttling-walker",
@@ -3310,9 +3367,30 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "phase-is",
+        "parameters": {
+          "phase": "fight"
+        }
+      },
+      "effect": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "ability-grant",
+            "target": "self",
+            "modifier": {
+              "grant_type": "eligible-to-fight-again"
+            }
+          },
+          {
+            "type": "fight-first",
+            "target": "self",
+            "modifier": {}
+          }
+        ]
+      }
     },
     "scope": {
       "range": "unit",
@@ -3323,7 +3401,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Models the Fight-phase counter-attack (when targeted, the model may fight back). The Shooting-phase reactive shot at the attacking unit is not modeled as a passive effect."
   },
   {
     "ability_id": "cruel-hunter",
@@ -3711,9 +3789,48 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "operator": "and",
+        "operands": [
+          {
+            "type": "phase-is",
+            "parameters": {
+              "phase": "charge"
+            }
+          },
+          {
+            "type": "opponent-unit-within-range",
+            "parameters": {
+              "range": 9
+            }
+          }
+        ]
+      },
+      "effect": {
+        "type": "choice",
+        "choice_label": "Enemy weakness within 9\"",
+        "options": [
+          {
+            "type": "charge-roll-modifier",
+            "target": "self",
+            "modifier": {
+              "operation": "add",
+              "value": 1,
+              "requires": "enemy-below-starting-strength"
+            }
+          },
+          {
+            "type": "charge-roll-modifier",
+            "target": "self",
+            "modifier": {
+              "operation": "add",
+              "value": 2,
+              "requires": "enemy-below-half-strength"
+            }
+          }
+        ]
+      }
     },
     "scope": {
       "range": "unit",
@@ -3723,8 +3840,7 @@
       "maulerfiend"
     ],
     "ability_type": "unit",
-    "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "behavior": "passive"
   },
   {
     "ability_id": "savage-exaltation",
@@ -4816,8 +4932,12 @@
     "version": "2025-q3",
     "effect": {
       "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "target": "self",
+      "modifier": {
+        "stat": "blessings-dice",
+        "operation": "add",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
@@ -4827,8 +4947,7 @@
       "khorne-lord-of-skulls"
     ],
     "ability_type": "unit",
-    "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "behavior": "passive"
   },
   {
     "ability_id": "super-heavy-war-engine",
@@ -4840,9 +4959,28 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "movement-modifier",
+          "target": "self",
+          "modifier": {
+            "passthrough": [
+              "non-titanic-models",
+              "terrain-le-4"
+            ]
+          }
+        },
+        {
+          "type": "movement-modifier",
+          "target": "self",
+          "modifier": {
+            "passthrough": [
+              "tall-terrain"
+            ]
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -4853,7 +4991,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Models moving through smaller models and terrain 4\" or less in height, plus moving through taller terrain. The ability to move within (but not end within) Engagement Range, and the Battle-shock test on a roll of 1 after crossing tall terrain, are not encoded."
   },
   {
     "ability_id": "dreadclaw-assault",
@@ -7787,15 +7925,30 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "Tyrannical Motivation (select one ability this turn)",
+      "options": [
+        {
+          "type": "roll-modifier",
+          "target": "unit",
+          "modifier": {
+            "roll": "hit",
+            "operation": "add",
+            "value": 1
+          }
+        },
+        {
+          "type": "fallback-and-act",
+          "target": "unit",
+          "modifier": {}
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Each Command phase, HERETIC ASTARTES INFANTRY units gain one of: Huron's Elite (+1 to Hit rolls) or Mobile Marauders (eligible to shoot and charge in a turn it Fell Back). The clause granting BOTH abilities to units visible to Huron Blackheart is not modeled."
   },
   {
     "ability_id": "raiders-and-reavers",
@@ -7813,15 +7966,41 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Assault"
+            ],
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "within-range-of-objective",
+            "parameters": {}
+          },
+          "effect": {
+            "type": "stat-modifier",
+            "target": "unit",
+            "modifier": {
+              "stat": "AP",
+              "operation": "add",
+              "value": -1
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] All HERETIC ASTARTES ranged weapons gain [ASSAULT]; attacks against a unit within range of an objective marker improve Armour Penetration by 1. The objective-proximity gate uses the bearer-side within-range-of-objective condition, approximating the rule's target-side proximity test."
   },
   {
     "ability_id": "iron-fortitude",
@@ -7839,15 +8018,41 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "operator": "and",
+        "operands": [
+          {
+            "type": "attack-is-type",
+            "parameters": {
+              "attack_type": "ranged"
+            }
+          },
+          {
+            "type": "attack-stat-compare",
+            "parameters": {
+              "attacker_stat": "S",
+              "comparison": "greater-than",
+              "target_stat": "T"
+            }
+          }
+        ]
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "attacker",
+        "modifier": {
+          "roll": "wound",
+          "operation": "subtract",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Against a ranged attack whose Strength exceeds the target unit's Toughness, subtract 1 from the Wound roll. The exclusion of DAMNED units is not encoded."
   },
   {
     "ability_id": "masters-of-misdirection",
@@ -7865,15 +8070,28 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "select-units",
+      "selector": {
+        "max_count": 3,
+        "keywords": [
+          "legionaries",
+          "cultist mob"
+        ],
+        "owner": "friendly"
+      },
+      "effect": {
+        "type": "ability-grant",
+        "target": "unit",
+        "modifier": {
+          "ability_id": "infiltrators"
+        }
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] During Declare Battle Formations, a battle-size-dependent number of LEGIONARIES and CULTIST MOB units (plus CHARACTERs attached to them) gain the Infiltrators ability. max_count is fixed at 3 (the Strike Force value) rather than scaling with battle size; the keyword filter is OR (either keyword), not AND."
   },
   {
     "ability_id": "debt-to-the-soul-forge",
@@ -7891,15 +8109,35 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "roll-modifier",
+          "target": "unit",
+          "modifier": {
+            "roll": "wound",
+            "operation": "add",
+            "value": 1,
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "A",
+            "operation": "add",
+            "value": 2,
+            "weapon_type": "melee"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] When a HERETIC ASTARTES DAEMON VEHICLE invokes its contract on a Dark Pact: ranged attacks add 1 to the Wound roll and melee weapons add 2 to the Attacks characteristic. The Dark Pact trigger and the -1 to the resulting Leadership test are not encoded."
   },
   {
     "ability_id": "slaves-to-none",
@@ -7917,15 +8155,38 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Assault"
+            ],
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "re-roll",
+          "target": "target",
+          "modifier": {
+            "roll": "hit",
+            "subset": "all-failures"
+          }
+        },
+        {
+          "type": "fallback-and-act",
+          "target": "unit",
+          "modifier": {}
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models three parts: HERETIC ASTARTES ranged weapons gain [ASSAULT]; re-roll Hit rolls against the Vendetta target (modeled as a re-roll vs the attack's target; the Command-phase enemy selection is not encoded); and Twisted Doctrine's Fall-Back-and-act option. Losing the Dark Pacts ability, the Battle-shock cost of Twisted Doctrine, and the Advance-and-charge alternative are not modeled."
   },
   {
     "ability_id": "terror-descends-aura",
@@ -7943,15 +8204,19 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "leadership-modifier",
+      "target": "enemy-within-aura",
+      "modifier": {
+        "test": "battle-shock",
+        "operation": "subtract",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Enemy units within 12\" of a HERETIC ASTARTES unit subtract 1 from Battle-shock tests. The clause forcing below-Starting-Strength enemies to take a Battle-shock test (and suppressing other tests that phase) is not modeled; the 12\" radius is carried by the within-aura target rather than an explicit range."
   },
   {
     "ability_id": "desperate-devotion",
@@ -7969,15 +8234,32 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "M",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "type": "charge-roll-modifier",
+          "target": "unit",
+          "modifier": {
+            "operation": "add",
+            "value": 2
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] A DAMNED unit making a Desperate Pact adds 2\" to its Move characteristic and 2 to its Charge rolls until end of phase. The Leadership test and the D3 mortal wounds suffered on failure, and the exclusion of units that arrived from Reserves, are not encoded."
   },
   {
     "ability_id": "focus-of-hatred",
@@ -7995,15 +8277,18 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "re-roll",
+      "target": "target",
+      "modifier": {
+        "roll": "hit",
+        "subset": "all-failures"
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Re-roll Hit rolls for HERETIC ASTARTES attacks against the focus-of-hatred target. The Command-phase selection of which enemy unit is the focus is modeled as applying to the attack's target; the DAMNED-model exclusion is not encoded."
   },
   {
     "ability_id": "terror-made-manifest",
@@ -8021,15 +8306,54 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "leadership-modifier",
+          "target": "enemy-within-aura",
+          "modifier": {
+            "test": "battle-shock",
+            "operation": "subtract",
+            "value": 1
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-below-half-strength"
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "target",
+            "modifier": {
+              "roll": "hit",
+              "operation": "add",
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "is-battle-shocked"
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "target",
+            "modifier": {
+              "roll": "wound",
+              "operation": "add",
+              "value": 1
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models: enemies within 12\" subtract 1 from Battle-shock tests; +1 to Hit when attacking a Below Half-strength unit; +1 to Wound when attacking a Battle-shocked unit. The forced Battle-shock test on below-strength enemies, and the defensive -1 to Hit for Battle-shocked attackers, are not modeled; condition subjects are interpreted as the attack's target."
   },
   {
     "ability_id": "marks-of-chaos",
@@ -8047,15 +8371,33 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "Mark of Chaos benefit (on a Dark Pact weapon-ability gain)",
+      "options": [
+        {
+          "type": "roll-modifier",
+          "target": "unit",
+          "modifier": {
+            "roll": "hit",
+            "operation": "crit-on",
+            "value": 5
+          }
+        },
+        {
+          "type": "re-roll",
+          "target": "unit",
+          "modifier": {
+            "roll": "hit",
+            "subset": "ones"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] When a marked unit gains a weapon ability via a Dark Pact (without failing the Leadership test), it gains a Mark-specific bonus. First option models the 'unmodified Hit roll of 5+ scores a Critical Hit' benefit (KHORNE/TZEENTCH/NURGLE/SLAANESH); second models the CHAOS UNDIVIDED 're-roll a Hit roll of 1'. The Mark selection at muster, the melee-vs-ranged split per Mark, and the dependency on a successful Dark Pact are not encoded."
   },
   {
     "ability_id": "experimental-augmentations",
@@ -8073,14 +8415,73 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "Experimental Augmentation",
+      "options": [
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "A",
+            "operation": "add",
+            "value": 1,
+            "weapon_type": "melee"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "M",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "WS",
+            "operation": "add",
+            "value": 1,
+            "weapon_type": "melee"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "T",
+            "operation": "add",
+            "value": 1
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "S",
+            "operation": "add",
+            "value": 1,
+            "weapon_type": "melee"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "BS",
+            "operation": "add",
+            "value": 1,
+            "weapon_type": "ranged"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Player selects one augmentation (the choice options): +1 Attacks (melee), +2\" Move, +1 Weapon Skill (melee), +1 Toughness, +1 Strength (melee), or +1 Ballistic Skill (ranged). The alternative of randomly determining two augmentations, and Fabius Bile's re-roll, are not encoded; selection is modeled as a single choice."
   }
 ]
