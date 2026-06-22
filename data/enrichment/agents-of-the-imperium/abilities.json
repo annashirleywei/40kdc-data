@@ -2571,9 +2571,17 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "unit-keyword",
+        "target": "unit",
+        "modifier": {
+          "keyword_id": "infiltrators"
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -2586,7 +2594,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] The army-level pick of one bearer unit during Declare Battle Formations is not modelled; captured as: while the bearer leads a unit, models in that unit gain the Infiltrators ability."
   },
   {
     "ability_id": "warrant-of-trade",
@@ -2598,9 +2606,23 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "select-units",
+      "selector": {
+        "max_count": 3,
+        "keywords": [
+          "imperium",
+          "battleline"
+        ],
+        "owner": "friendly"
+      },
+      "effect": {
+        "type": "movement-modifier",
+        "target": "unit",
+        "modifier": {
+          "move_type": "redeploy",
+          "to_reserves": true
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -2613,7 +2635,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Post-deployment redeploy; the D3 count is modelled as up to 3 units, and the 'ignore the Strategic Reserves unit limit' caveat is represented only by the to_reserves redeploy."
   },
   {
     "ability_id": "healing-serum",
@@ -2839,9 +2861,11 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "ability-grant",
+      "target": "all-friendly",
+      "modifier": {
+        "grant_type": "extra-use-overkill-soulless-horror-shieldbreaker-twice-per-battle"
+      }
     },
     "scope": {
       "range": "unit",
@@ -2850,7 +2874,8 @@
     "unit_ids": [],
     "ability_type": "detachment",
     "behavior": "passive",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] Models the doubled per-battle usage (still max once per battle round) of the Overkill / Soulless Horror / Shieldbreaker abilities for Officio Assassinorum units; the per-unit Extremis points surcharges are army-building costs not expressible in the effect tree."
   },
   {
     "ability_id": "decoy-targets",
@@ -2862,9 +2887,11 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "movement-modifier",
+      "target": "self",
+      "modifier": {
+        "move_type": "redeploy"
+      }
     },
     "scope": {
       "range": "unit",
@@ -2875,7 +2902,8 @@
     ],
     "ability_type": "enhancement",
     "behavior": "activated",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] Modelled as a Movement-phase reposition (redeploy) of the bearer; the destruction of the chosen friendly Infantry model and the exact set-up point are omitted."
   },
   {
     "ability_id": "esoteric-explosives",
@@ -2887,9 +2915,13 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "roll-modifier",
+      "target": "self",
+      "modifier": {
+        "roll": "grenades",
+        "operation": "add",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
@@ -2900,7 +2932,8 @@
     ],
     "ability_type": "enhancement",
     "behavior": "passive",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] The Grenades Stratagem mortal-wound threshold improving from 4+ to 3+ against the bearer is modelled as +1 to those D6 rolls."
   },
   {
     "ability_id": "intraneural-biotech",
@@ -2912,9 +2945,23 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "cp-refund",
+          "target": "self",
+          "modifier": {
+            "amount": 1
+          }
+        },
+        {
+          "type": "ability-grant",
+          "target": "self",
+          "modifier": {
+            "grant_type": "heroic-intervention-additional-use"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -2925,7 +2972,8 @@
     ],
     "ability_type": "enhancement",
     "behavior": "passive",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] Models the additional, non-blocking use of the Heroic Intervention Stratagem on the bearer and its 1 CP discount as a CP refund plus an extra-use grant."
   },
   {
     "ability_id": "micromelta-rounds",
@@ -2937,9 +2985,16 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "keyword-grant",
+      "target": "self",
+      "modifier": {
+        "keywords": [
+          "Anti-Monster 4+",
+          "Anti-Vehicle 4+"
+        ],
+        "weapon_type": "ranged",
+        "weapon_name": "Exitus Rifle"
+      }
     },
     "scope": {
       "range": "unit",
@@ -2962,9 +3017,21 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "target-has-keyword",
+        "parameters": {
+          "keyword": "CHARACTER"
+        }
+      },
+      "effect": {
+        "type": "re-roll",
+        "target": "unit",
+        "modifier": {
+          "roll": "wound",
+          "subset": "ones"
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -2973,7 +3040,8 @@
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "activated",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] The upgrade to a full Wound reroll for an Officio Assassinorum model attacking the enemy Warlord is simplified to rerolling Wound rolls of 1 against any Character target."
   },
   {
     "ability_id": "hyperstimms-veiled-blade-elimination-force",
@@ -2985,9 +3053,34 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "T",
+            "operation": "add",
+            "value": 1
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-has-keyword",
+            "parameters": {
+              "keyword": "Eversor Assassin"
+            }
+          },
+          "effect": {
+            "type": "feel-no-pain",
+            "target": "unit",
+            "modifier": {
+              "threshold": 4
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3008,9 +3101,38 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "keyword-grant",
+          "target": "unit",
+          "modifier": {
+            "keywords": [
+              "Sustained Hits 1"
+            ],
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-has-keyword",
+            "parameters": {
+              "keyword": "Culexus Assassin"
+            }
+          },
+          "effect": {
+            "type": "stat-modifier",
+            "target": "unit",
+            "modifier": {
+              "stat": "D",
+              "operation": "set",
+              "value": 3,
+              "weapon_type": "ranged"
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3031,9 +3153,12 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "attack-restriction",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "restriction": "ranged-attacks-only-within-18",
+        "range": 18
+      }
     },
     "scope": {
       "range": "unit",
@@ -3042,7 +3167,8 @@
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "reactive",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] The tighter 6\" band for a Lone Operative unit is simplified to the flat 18\" ranged-targeting restriction."
   },
   {
     "ability_id": "blind-grenades-veiled-blade-elimination-force",
@@ -3054,9 +3180,12 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "charge-roll-modifier",
+      "target": "all-enemy",
+      "modifier": {
+        "operation": "subtract",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
@@ -3065,7 +3194,8 @@
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "reactive",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] The -2 penalty when the protected unit is a Vindicare Assassin is simplified to a flat -1 to the enemy unit's Charge rolls."
   },
   {
     "ability_id": "ensnaring-trap-veiled-blade-elimination-force",
@@ -3077,9 +3207,35 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "movement-modifier",
+          "target": "unit",
+          "modifier": {
+            "move_type": "reactive"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-has-keyword",
+            "parameters": {
+              "keyword": "Callidus Assassin"
+            }
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "unit",
+            "modifier": {
+              "roll": "wound",
+              "operation": "add",
+              "value": 1,
+              "weapon_type": "melee"
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3088,7 +3244,8 @@
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "reactive",
-    "detachment_id": "veiled-blade-elimination-force"
+    "detachment_id": "veiled-blade-elimination-force",
+    "community_notes": "[APPROX] The out-of-turn charge is modelled as a reactive move; the 'no Charge bonus this turn' caveat is not represented, and the Callidus melee bonus is the +1 to Wound rolls."
   },
   {
     "ability_id": "on-my-signal-fire",
@@ -3100,9 +3257,12 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "re-roll",
+      "target": "all-friendly",
+      "modifier": {
+        "roll": "hit",
+        "subset": "all-failures"
+      }
     },
     "scope": {
       "range": "unit",
@@ -3112,7 +3272,8 @@
       "inquisitor-kroyle"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] Restricted in the rule to Agents of the Imperium / Imperium Infantry Battleline models attacking the one enemy unit hit by the bearer; modelled as an army-wide Hit reroll for the phase."
   },
   {
     "ability_id": "tox-cycler",
@@ -3124,9 +3285,31 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "self",
+          "modifier": {
+            "stat": "S",
+            "operation": "add",
+            "value": 2,
+            "weapon_type": "ranged",
+            "weapon_name": "Jindarii tox-cycler"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "self",
+          "modifier": {
+            "stat": "D",
+            "operation": "add",
+            "value": 2,
+            "weapon_type": "ranged",
+            "weapon_name": "Jindarii tox-cycler"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3136,7 +3319,8 @@
       "inquisitor-kroyle"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] Gated in the rule on scoring a hit with the named weapon, and Damage is capped at 6; modelled here as the unconditional +2 Strength / +2 Damage upgrade."
   },
   {
     "ability_id": "ward-against-the-malefic-arts",
@@ -3148,9 +3332,33 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "roll-modifier",
+            "target": "attacker",
+            "modifier": {
+              "roll": "hit",
+              "operation": "subtract",
+              "value": 1
+            }
+          },
+          {
+            "type": "roll-modifier",
+            "target": "attacker",
+            "modifier": {
+              "roll": "wound",
+              "operation": "subtract",
+              "value": 1
+            }
+          }
+        ]
+      }
     },
     "scope": {
       "range": "unit",
@@ -3160,7 +3368,8 @@
       "inquisitor-ostromandeus"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The narrowing to Psychic Attacks only is not expressible; modelled as -1 to the attacker's Hit and Wound rolls against the led unit."
   },
   {
     "ability_id": "vox-cast-proclamations-aura",
@@ -3172,9 +3381,19 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "aura",
+      "target": "enemy-within-aura",
+      "modifier": {
+        "range": 12,
+        "effect": {
+          "type": "resource-spend",
+          "target": "enemy-within-aura",
+          "modifier": {
+            "resource": "cp",
+            "amount": 1
+          }
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3184,7 +3403,8 @@
       "inquisitor-ostromandeus"
     ],
     "ability_type": "unit",
-    "behavior": "aura"
+    "behavior": "aura",
+    "community_notes": "Models the +1 CP tax applied when the opponent targets a unit within 12\" of the bearer with a Stratagem."
   },
   {
     "ability_id": "vox-skull",
@@ -3196,9 +3416,29 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "leadership-modifier",
+          "target": "enemy-within-aura",
+          "modifier": {
+            "test": "battle-shock"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "is-battle-shocked"
+          },
+          "effect": {
+            "type": "attack-restriction",
+            "target": "enemy-within-aura",
+            "modifier": {
+              "restriction": "cannot-benefit-from-cover"
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3208,7 +3448,8 @@
       "inquisitor-ostromandeus"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] Once-per-battle use, the 12\" range, and the exclusion of Monsters/Vehicles are not modelled; captured as: force a Battle-shock test on the target and, if failed, deny it Benefit of Cover."
   },
   {
     "ability_id": "throne-of-judgement-aura",
@@ -3220,9 +3461,41 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "aura",
+          "target": "friendly-within-aura",
+          "modifier": {
+            "range": 6,
+            "effect": {
+              "type": "stat-modifier",
+              "target": "friendly-within-aura",
+              "modifier": {
+                "stat": "Ld",
+                "operation": "improve",
+                "value": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "aura",
+          "target": "enemy-within-aura",
+          "modifier": {
+            "range": 6,
+            "effect": {
+              "type": "stat-modifier",
+              "target": "enemy-within-aura",
+              "modifier": {
+                "stat": "Ld",
+                "operation": "worsen",
+                "value": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3244,9 +3517,22 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "select-units",
+      "selector": {
+        "max_count": 3,
+        "keywords": [
+          "agents-of-the-imperium",
+          "infantry"
+        ],
+        "owner": "friendly"
+      },
+      "effect": {
+        "type": "ability-grant",
+        "target": "unit",
+        "modifier": {
+          "ability_id": "scouts-6"
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3256,7 +3542,8 @@
       "inquisitor-karamazov"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] The alternative single Imperium Battleline target is omitted; modelled as the up-to-three Agents of the Imperium Infantry units gaining Scouts 6\"."
   },
   {
     "ability_id": "malus-codicium",
@@ -3268,9 +3555,20 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "stat-modifier",
+        "target": "unit",
+        "modifier": {
+          "stat": "A",
+          "operation": "multiply",
+          "value": 2,
+          "weapon_type": "melee"
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3280,7 +3578,8 @@
       "inquisitor-eisenhorn"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "Applies while the bearer leads a unit; doubles the Attacks characteristic of melee weapons carried by Daemonhost models in that unit."
   },
   {
     "ability_id": "dominate-will-psychic",
@@ -3292,9 +3591,26 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "dice-gated",
+      "dice": "D6",
+      "threshold": 6,
+      "comparison": "gte",
+      "on_success": {
+        "type": "attack-restriction",
+        "target": "enemy-within-aura",
+        "modifier": {
+          "restriction": "cannot-shoot"
+        }
+      },
+      "on_fail": {
+        "type": "roll-modifier",
+        "target": "enemy-within-aura",
+        "modifier": {
+          "roll": "hit",
+          "operation": "subtract",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3304,7 +3620,8 @@
       "inquisitor-eisenhorn"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] On a 1 the bearer instead suffers D3 mortal wounds (downside omitted); the 2-5 result (-1 to the target's Hit rolls) is the on_fail branch and the 6 (target not eligible to shoot) is on_success. Target is one enemy Infantry unit within 12\"."
   },
   {
     "ability_id": "catechism-of-death",
@@ -3316,9 +3633,14 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "keyword-grant",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "keywords": [
+          "Devastating Wounds"
+        ],
+        "weapon_type": "melee"
+      }
     },
     "scope": {
       "range": "unit",
@@ -3340,9 +3662,12 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "re-roll",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "roll": "battle-shock",
+        "subset": "all-failures"
+      }
     },
     "scope": {
       "range": "unit",
@@ -3364,9 +3689,29 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "bearer",
+          "modifier": {
+            "stat": "M",
+            "operation": "set",
+            "value": 12
+          }
+        },
+        {
+          "type": "movement-modifier",
+          "target": "bearer",
+          "modifier": {
+            "passthrough": [
+              "all-terrain",
+              "non-titanic-models"
+            ],
+            "ignore_vertical": true
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3376,7 +3721,8 @@
       "kill-team-cassius"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] Models the Jump Pack as setting Move to 12\" plus FLY-style passthrough over models and terrain."
   },
   {
     "ability_id": "psychic-hood",
@@ -3388,9 +3734,11 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "feel-no-pain",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "threshold": 4
+      }
     },
     "scope": {
       "range": "unit",
@@ -3400,7 +3748,8 @@
       "kill-team-cassius"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The Feel No Pain 4+ applies only against Psychic Attacks; that narrowing is not expressible, so it is modelled as a general FNP 4+."
   },
   {
     "ability_id": "terminatus-assault",
@@ -3412,9 +3761,17 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "charged-this-turn"
+      },
+      "effect": {
+        "type": "leadership-modifier",
+        "target": "enemy-within-aura",
+        "modifier": {
+          "test": "battle-shock"
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3424,7 +3781,8 @@
       "deathwatch-terminator-squad"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "Triggered when the unit ends a Charge move: enemy units within Engagement Range must take a Battle-shock test."
   },
   {
     "ability_id": "teleport-homer",
@@ -3436,9 +3794,11 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "ability-grant",
+      "target": "self",
+      "modifier": {
+        "grant_type": "rapid-ingress-for-0cp"
+      }
     },
     "scope": {
       "range": "unit",
@@ -3448,7 +3808,8 @@
       "deathwatch-terminator-squad"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] The Teleport Homer token placement and the within-3\"-of-token / not-within-8\"-of-enemies set-up constraints are omitted; modelled as a once-per-battle 0 CP Rapid Ingress."
   },
   {
     "ability_id": "storm-shield",
@@ -3461,8 +3822,12 @@
     "version": "2025-q3",
     "effect": {
       "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "target": "bearer",
+      "modifier": {
+        "stat": "W",
+        "operation": "set",
+        "value": 4
+      }
     },
     "scope": {
       "range": "unit",
@@ -3484,9 +3849,19 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "advanced-this-turn"
+      },
+      "effect": {
+        "type": "movement-modifier",
+        "target": "bearer",
+        "modifier": {
+          "move_type": "advance",
+          "distance": 6,
+          "replaces_default": true
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3496,7 +3871,8 @@
       "veteran-bike-squad"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] Models the Advance as a flat +6\" to Move with no Advance roll."
   },
   {
     "ability_id": "proteus-doctrines",
@@ -3508,9 +3884,23 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "unit-below-half-strength",
+        "parameters": {
+          "subject": "target"
+        },
+        "negated": true
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "unit",
+        "modifier": {
+          "roll": "hit",
+          "operation": "add",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3520,7 +3910,8 @@
       "proteus-kill-team"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The Below Half-strength check is on the attack's target unit (carried as the subject:target parameter), not on the bearer."
   },
   {
     "ability_id": "fortis-doctrines",
@@ -3532,9 +3923,22 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "unit-below-half-strength",
+        "parameters": {
+          "subject": "target"
+        }
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "unit",
+        "modifier": {
+          "roll": "hit",
+          "operation": "add",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3544,7 +3948,8 @@
       "fortis-kill-team"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The Below Half-strength check is on the attack's target unit (carried as the subject:target parameter), not on the bearer."
   },
   {
     "ability_id": "indomitor-doctrines",
@@ -3556,9 +3961,39 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-below-starting-strength"
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "unit",
+            "modifier": {
+              "roll": "hit",
+              "operation": "add",
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-below-half-strength"
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "unit",
+            "modifier": {
+              "roll": "wound",
+              "operation": "add",
+              "value": 1
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3580,9 +4015,22 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "opponent-unit-within-range",
+        "parameters": {
+          "range": 6
+        },
+        "negated": true
+      },
+      "effect": {
+        "type": "movement-modifier",
+        "target": "unit",
+        "modifier": {
+          "move_type": "redeploy",
+          "to_reserves": true
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3592,7 +4040,8 @@
       "spectrus-kill-team"
     ],
     "ability_type": "unit",
-    "behavior": "activated"
+    "behavior": "activated",
+    "community_notes": "[APPROX] At the end of the opponent's turn, if no enemy unit is within 6\", the unit is returned to Strategic Reserves (modelled as a to_reserves redeploy)."
   },
   {
     "ability_id": "helix-gauntlet",
@@ -3604,9 +4053,11 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "feel-no-pain",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "threshold": 6
+      }
     },
     "scope": {
       "range": "unit",
@@ -3628,9 +4079,18 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "dice-gated",
+      "dice": "D6",
+      "threshold": 5,
+      "comparison": "gte",
+      "on_success": {
+        "type": "cp-gain",
+        "target": "self",
+        "modifier": {
+          "amount": 1
+        }
+      },
+      "on_fail": null
     },
     "scope": {
       "range": "unit",
@@ -3640,7 +4100,8 @@
       "spectrus-kill-team"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "Triggered each time the bearer's unit is targeted by a Stratagem: on a D6 roll of 5+, gain 1 CP."
   },
   {
     "ability_id": "malefic-warding",
@@ -3652,9 +4113,17 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "invulnerable-save",
+        "target": "unit",
+        "modifier": {
+          "invuln_sv": 5
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3664,7 +4133,8 @@
       "daemonhost"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The leader being an Inquisitor and the unit containing Daemonhosts is approximated by is-attached; grants models in the led unit a 5+ invulnerable save."
   },
   {
     "ability_id": "bound-daemon",
@@ -3676,9 +4146,18 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "objective-control-modifier",
+        "target": "unit",
+        "modifier": {
+          "operation": "set",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3688,7 +4167,8 @@
       "daemonhost"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The leader being an Inquisitor is approximated by is-attached; sets the Objective Control characteristic of Daemonhost models in the led unit to 1."
   },
   {
     "ability_id": "inconceivable-augmentation",
@@ -3700,9 +4180,20 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "keyword-grant",
+        "target": "unit",
+        "modifier": {
+          "keywords": [
+            "Lethal Hits"
+          ],
+          "weapon_type": "ranged"
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -3724,9 +4215,30 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "attack-restriction",
+          "target": "self",
+          "modifier": {
+            "restriction": "cannot-be-warlord"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "is-attached"
+          },
+          "effect": {
+            "type": "objective-control-modifier",
+            "target": "unit",
+            "modifier": {
+              "operation": "set",
+              "value": 1
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3736,7 +4248,8 @@
       "jokaero-weaponsmith"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] The leader being an Inquisitor is approximated by is-attached; the bearer cannot be the Warlord and Jokaero Weaponsmith models in the led unit have Objective Control 1."
   },
   {
     "ability_id": "at-all-costs",
@@ -3754,15 +4267,60 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "eliminate-or-acquire",
+      "options": [
+        {
+          "type": "roll-modifier",
+          "target": "all-friendly",
+          "modifier": {
+            "roll": "hit",
+            "operation": "add",
+            "value": 1
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "within-range-of-objective"
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "stat-modifier",
+                "target": "all-friendly",
+                "modifier": {
+                  "stat": "Ld",
+                  "operation": "improve",
+                  "value": 1
+                }
+              },
+              {
+                "type": "objective-control-modifier",
+                "target": "all-friendly",
+                "modifier": {
+                  "operation": "add",
+                  "value": 1
+                }
+              },
+              {
+                "type": "invulnerable-save",
+                "target": "all-friendly",
+                "modifier": {
+                  "invuln_sv": 5
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Chosen at the start of each Command phase. Eliminate's +1 to Hit applies against one selected enemy unit (modelled army-wide); Acquire buffs Agents of the Imperium units within range of one selected objective with +1 Leadership, +1 Objective Control and a 5+ invulnerable save."
   },
   {
     "ability_id": "root-out-heresy",
@@ -3780,15 +4338,43 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Ignores Cover"
+            ],
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "target-has-keyword",
+            "parameters": {
+              "keyword": "CHAOS"
+            }
+          },
+          "effect": {
+            "type": "keyword-grant",
+            "target": "all-friendly",
+            "modifier": {
+              "keywords": [
+                "Sustained Hits 1"
+              ]
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] The grants are restricted in the rule to Adeptus Arbites / Inquisitor / Inquisitorial Agents / Ordo Hereticus models, and Sustained Hits 1 additionally requires the Chaos target to contain 5+ models; modelled army-wide with only the Chaos-target gate."
   },
   {
     "ability_id": "deathwatch-mission-tactics",
@@ -3806,15 +4392,43 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "mission-tactic",
+      "options": [
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Sustained Hits 1"
+            ]
+          }
+        },
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Lethal Hits"
+            ]
+          }
+        },
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Precision"
+            ]
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] One tactic is chosen each Command phase (each only once per battle) and applies to Deathwatch units; Furor = Sustained Hits 1, Malleus = Lethal Hits, Purgatus = Precision (which in the rule triggers on a Critical Wound)."
   },
   {
     "ability_id": "destroy-the-daemonic",
@@ -3832,14 +4446,39 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "re-roll",
+          "target": "all-friendly",
+          "modifier": {
+            "roll": "hit",
+            "subset": "ones"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "target-has-keyword",
+            "parameters": {
+              "keyword": "DAEMON"
+            }
+          },
+          "effect": {
+            "type": "re-roll",
+            "target": "all-friendly",
+            "modifier": {
+              "roll": "wound",
+              "subset": "ones"
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Restricted in the rule to Inquisitor / Inquisitorial Agents / Ordo Malleus models; modelled army-wide. Hit rolls of 1 are rerolled, and Wound rolls of 1 are rerolled only against Daemon targets."
   }
 ]
