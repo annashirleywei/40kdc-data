@@ -52,20 +52,24 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "ability-grant",
+      "target": "friendly-within-aura",
+      "modifier": {
+        "grant_type": "dark-pact-dual-ability",
+        "trigger": "dark-pact",
+        "aura_target_keyword": "Heretic Astartes"
+      }
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "aura-6",
+      "duration": "phase"
     },
     "unit_ids": [
       "helbrute"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Aura (6\"): while a friendly Heretic Astartes unit is within range and makes a Dark Pact, its weapons gain both abilities conferred by that pact instead of one (until end of phase). The underlying Dark Pact mechanic is not modeled as a distinct effect type."
   },
   {
     "ability_id": "devoted-to-destruction",
@@ -205,20 +209,37 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "frenzy",
+      "options": [
+        {
+          "type": "ability-grant",
+          "target": "self",
+          "modifier": {
+            "grant_type": "reactive-shoot",
+            "target_restriction": "triggering-enemy-unit"
+          }
+        },
+        {
+          "type": "ability-grant",
+          "target": "self",
+          "modifier": {
+            "grant_type": "reactive-fight",
+            "target_restriction": "triggering-enemy-unit"
+          }
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "self",
+      "duration": "phase"
     },
     "unit_ids": [
       "helbrute"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] In your opponent's Shooting phase or any Fight phase, after an enemy unit that targeted this model finishes its attacks, this model may make an out-of-sequence shoot or fight that can only target that enemy unit. The reactive trigger window is described here, not modeled structurally (behavior left as authored)."
   },
   {
     "ability_id": "deadly-demise-d6",
@@ -326,12 +347,19 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "roll-modifier",
+      "target": "friendly-within-aura",
+      "modifier": {
+        "roll": "psychic-test",
+        "operation": "add",
+        "value": 1,
+        "context": "channel-the-warp",
+        "cumulative": false,
+        "aura_target_keyword": "Thousand Sons Psyker"
+      }
     },
     "scope": {
-      "range": "unit",
+      "range": "aura-6",
       "duration": "permanent"
     },
     "unit_ids": [
@@ -339,7 +367,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "Aura (6\"): add 1 to the Psychic test result when a friendly Thousand Sons Psyker model Channels the Warp. The cumulative:false flag marks that this is not cumulative with other modifiers to the Psychic test result."
   },
   {
     "ability_id": "assault-ramp",
@@ -437,20 +465,48 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "model-destruction",
+          "target": "unit",
+          "modifier": {
+            "count": 1,
+            "selection": "bodyguard-model"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "self",
+          "modifier": {
+            "stat": "A",
+            "operation": "add",
+            "value": "D3",
+            "weapon_keyword": "Psychic"
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "self",
+          "modifier": {
+            "stat": "S",
+            "operation": "add",
+            "value": "D3",
+            "weapon_keyword": "Psychic"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "phase"
     },
     "unit_ids": [
       "tzaangor-shaman"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "While leading a unit, in your Shooting or Fight phase when that unit is selected to shoot or fight: destroy one Bodyguard model in the unit to add D3 to the Attacks and Strength of this model's Psychic weapons until end of phase."
   },
   {
     "ability_id": "mind-breaking-mutations-aura",
@@ -463,19 +519,25 @@
     "version": "2025-q3",
     "effect": {
       "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "target": "enemy-within-aura",
+      "modifier": {
+        "stat": "OC",
+        "operation": "subtract",
+        "value": 1,
+        "excludes_keyword": "Vehicle"
+      }
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "aura-custom",
+      "duration": "permanent",
+      "range_inches": 3
     },
     "unit_ids": [
       "chaos-spawn"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "Aura (3\"): subtract 1 from the Objective Control characteristic of models in enemy units within range (VEHICLE units excluded)."
   },
   {
     "ability_id": "scouts-6",
@@ -764,20 +826,37 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "target",
+          "modifier": {
+            "stat": "M",
+            "operation": "subtract",
+            "value": 2
+          }
+        },
+        {
+          "type": "charge-roll-modifier",
+          "target": "target",
+          "modifier": {
+            "operation": "subtract",
+            "value": 2
+          }
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "any-visible",
+      "duration": "until-next-command-phase"
     },
     "unit_ids": [
       "sorcerer"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] After this model shoots, an enemy unit hit by its Agonising Energies is debuffed until the start of your next turn: -2\" Move and -2 to Charge rolls. The INFANTRY-only target restriction and the source weapon narrowing are not modeled structurally."
   },
   {
     "ability_id": "empyric-guidance-psychic",
@@ -1137,20 +1216,33 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "select-units",
+      "selector": {
+        "max_count": 3,
+        "keywords": [
+          "thousand-sons"
+        ],
+        "owner": "friendly"
+      },
+      "effect": {
+        "type": "ability-grant",
+        "target": "unit",
+        "modifier": {
+          "ability_id": "redeploy",
+          "strategic_reserves_allowed": true
+        }
+      }
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "any-on-battlefield",
+      "duration": "one-use"
     },
     "unit_ids": [
       "ahriman"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "After both armies deploy: redeploy up to three Thousand Sons units, optionally setting them up in Strategic Reserves regardless of the usual reserve limit."
   },
   {
     "ability_id": "arch-sorcerer-of-tzeentch-psychic",
@@ -1700,20 +1792,38 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "daemonforge",
+      "options": [
+        {
+          "type": "re-roll",
+          "target": "self",
+          "modifier": {
+            "roll": "wound",
+            "subset": "ones"
+          }
+        },
+        {
+          "type": "re-roll",
+          "target": "self",
+          "modifier": {
+            "roll": "wound",
+            "subset": "all-failures",
+            "frequency": "once-per-battle"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "phase"
     },
     "unit_ids": [
       "defiler"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] After a Dark Pact, re-roll Wound rolls of 1 until end of phase. The second option is the once-per-battle 'overcharge' (re-roll any failed Wound roll); the overcharge downside (a failed Dark Pact Leadership test inflicts 3 mortal wounds instead of D3) is not modeled."
   },
   {
     "ability_id": "scuttling-walker",
@@ -2388,9 +2498,44 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "scent-of-blood",
+      "options": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-below-half-strength",
+            "parameters": {
+              "subject": "charge-target"
+            }
+          },
+          "effect": {
+            "type": "charge-roll-modifier",
+            "target": "self",
+            "modifier": {
+              "operation": "add",
+              "value": 2
+            }
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-below-starting-strength",
+            "parameters": {
+              "subject": "charge-target"
+            }
+          },
+          "effect": {
+            "type": "charge-roll-modifier",
+            "target": "self",
+            "modifier": {
+              "operation": "add",
+              "value": 1
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -2401,7 +2546,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "When declaring a charge against one or more units Below Starting Strength, +1 to the Charge roll; +2 instead if any target is Below Half-strength (the higher tier takes precedence)."
   },
   {
     "ability_id": "savage-exaltation",
@@ -3075,20 +3220,26 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "roll-modifier",
+      "target": "self",
+      "modifier": {
+        "roll": "psychic-test",
+        "operation": "add",
+        "value": 1,
+        "context": "ritual",
+        "max_value": 2
+      }
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "self",
+      "duration": "battle"
     },
     "unit_ids": [
       "daemon-prince-of-tzeentch"
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "When a friendly Thousand Sons Psyker with the Cabal of Sorcerers ability is destroyed within 9\" of this model, this model adds 1 to its Ritual Psychic test results for the rest of the battle, cumulative to a maximum of +2. The death trigger is described here rather than modeled as a reactive effect."
   },
   {
     "ability_id": "glamour-of-tzeentch-aura-psychic",
@@ -4007,18 +4158,49 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "flow-of-magic",
+      "options": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "faction-rule-active",
+            "parameters": {
+              "rule": "flow-of-magic",
+              "scope": "wholly-within"
+            }
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "self",
+            "modifier": {
+              "roll": "wound",
+              "operation": "add",
+              "value": 1,
+              "weapon_keyword": "Psychic"
+            }
+          }
+        },
+        {
+          "type": "re-roll",
+          "target": "self",
+          "modifier": {
+            "roll": "wound",
+            "subset": "ones",
+            "weapon_keyword": "Psychic"
+          }
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
+      "range": "any-on-battlefield",
       "duration": "permanent"
     },
     "unit_ids": [],
     "ability_type": "detachment",
     "behavior": "passive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "[APPROX] Combat payoff of the detachment rule: a Thousand Sons model's Psychic Attacks re-roll Wound rolls of 1, or add 1 to the Wound roll instead while the model is wholly within your army's Flow of Magic. The zone definition (your deployment zone always; No Man's Land or the opponent's deployment zone while you control at least half of the relevant objective markers at the start of a phase) is treated as the faction-rule predicate and not modeled structurally."
   },
   {
     "ability_id": "arcane-might-hexwarp-thrallband",
@@ -4030,9 +4212,40 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "arcane-might",
+      "options": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "faction-rule-active",
+            "parameters": {
+              "rule": "flow-of-magic",
+              "scope": "wholly-within"
+            }
+          },
+          "effect": {
+            "type": "stat-modifier",
+            "target": "unit",
+            "modifier": {
+              "stat": "S",
+              "operation": "add",
+              "value": 2,
+              "weapon_keyword": "Psychic"
+            }
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "S",
+            "operation": "add",
+            "value": 1,
+            "weapon_keyword": "Psychic"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -4041,7 +4254,8 @@
     "unit_ids": [],
     "ability_type": "enhancement",
     "behavior": "passive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Thousand Sons bearer only: add 1 to the Strength of Psychic weapons equipped by models in the bearer's unit, increased to +2 while that unit is wholly within your army's Flow of Magic."
   },
   {
     "ability_id": "empowered-manifestation-hexwarp-thrallband",
@@ -4053,9 +4267,38 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "faction-rule-active",
+        "parameters": {
+          "rule": "flow-of-magic",
+          "scope": "wholly-within"
+        }
+      },
+      "effect": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "stat-modifier",
+            "target": "self",
+            "modifier": {
+              "stat": "Range",
+              "operation": "add",
+              "value": 6,
+              "applies_to": "psychic-abilities-and-rituals"
+            }
+          },
+          {
+            "type": "re-roll",
+            "target": "unit",
+            "modifier": {
+              "roll": "hazardous-test",
+              "subset": "all-failures",
+              "weapon_keyword": "Psychic"
+            }
+          }
+        ]
+      }
     },
     "scope": {
       "range": "unit",
@@ -4064,7 +4307,8 @@
     "unit_ids": [],
     "ability_type": "enhancement",
     "behavior": "passive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Thousand Sons bearer only: while the bearer's unit is wholly within your army's Flow of Magic, add 6\" to the range of the bearer's range-specifying Psychic abilities (including Rituals) and re-roll Hazardous tests taken for Psychic weapons by models in that unit."
   },
   {
     "ability_id": "empyric-onslaught-hexwarp-thrallband",
@@ -4076,18 +4320,35 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "faction-rule-active",
+        "parameters": {
+          "rule": "flow-of-magic",
+          "scope": "wholly-within"
+        }
+      },
+      "effect": {
+        "type": "stat-modifier",
+        "target": "self",
+        "modifier": {
+          "stat": "A",
+          "operation": "add",
+          "value": 3,
+          "weapon_keyword": "Psychic",
+          "weapon_type": "ranged"
+        }
+      }
     },
     "scope": {
-      "range": "unit",
+      "range": "self",
       "duration": "permanent"
     },
     "unit_ids": [],
     "ability_type": "enhancement",
     "behavior": "passive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Thousand Sons bearer only: while the bearer's unit is wholly within your army's Flow of Magic, add 3 to the Attacks of ranged Psychic weapons equipped by the bearer."
   },
   {
     "ability_id": "noctilith-mantle-hexwarp-thrallband",
@@ -4099,9 +4360,24 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "ability-grant",
+          "target": "unit",
+          "modifier": {
+            "grant_type": "flow-of-magic-membership",
+            "always": true
+          }
+        },
+        {
+          "type": "attack-restriction",
+          "target": "unit",
+          "modifier": {
+            "restriction": "cannot-use-rituals"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -4110,7 +4386,8 @@
     "unit_ids": [],
     "ability_type": "enhancement",
     "behavior": "passive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Thousand Sons bearer only: while on the battlefield the bearer's unit counts as wholly within your army's Flow of Magic, but models in that unit cannot be selected to use any Rituals."
   },
   {
     "ability_id": "warding-hex-hexwarp-thrallband",
@@ -4122,18 +4399,31 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "faction-rule-active",
+        "parameters": {
+          "rule": "flow-of-magic",
+          "scope": "objective-wholly-within"
+        }
+      },
+      "effect": {
+        "type": "objective-control-modifier",
+        "target": "unit",
+        "modifier": {
+          "sticky": true
+        }
+      }
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "terrain-within-range",
+      "duration": "battle"
     },
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "activated",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Command phase: an objective marker a Thousand Sons Psyker unit controls (and that is wholly within your army's Flow of Magic) remains under your control until your opponent's Level of Control over it is greater than yours at the end of a phase (sticky objective)."
   },
   {
     "ability_id": "wrath-of-the-doomed-hexwarp-thrallband",
@@ -4145,18 +4435,26 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "dice-gated",
+      "dice": "D6",
+      "threshold": 4,
+      "comparison": "gte",
+      "on_success": {
+        "type": "fight-on-death",
+        "target": "unit",
+        "modifier": {}
+      },
+      "on_fail": null
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "phase"
     },
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "reactive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "[APPROX] Fight phase reaction: until end of phase, each model destroyed in the targeted unit rolls a D6 and on a 4+ is not removed — it fights after the attacker finishes, then is removed. The +1 to the roll while the unit is wholly within your army's Flow of Magic and the 'only if it has not fought this phase' gate are not modeled."
   },
   {
     "ability_id": "strands-of-time-hexwarp-thrallband",
@@ -4168,18 +4466,50 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "strands-of-time",
+      "options": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "faction-rule-active",
+            "parameters": {
+              "rule": "flow-of-magic",
+              "scope": "wholly-within"
+            }
+          },
+          "effect": {
+            "type": "fallback-and-act",
+            "target": "unit",
+            "modifier": {
+              "acts": [
+                "shoot",
+                "charge"
+              ]
+            }
+          }
+        },
+        {
+          "type": "fallback-and-act",
+          "target": "unit",
+          "modifier": {
+            "acts_one_of": [
+              "shoot",
+              "charge"
+            ]
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "turn"
     },
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "activated",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Movement phase, after a Thousand Sons Psyker unit Falls Back: until end of turn it is eligible to shoot or declare a charge (pick one); if it is wholly within your army's Flow of Magic when targeted, it may both shoot and declare a charge."
   },
   {
     "ability_id": "through-the-veil-hexwarp-thrallband",
@@ -4191,18 +4521,36 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "through-the-veil",
+      "options": [
+        {
+          "type": "deep-strike",
+          "target": "unit",
+          "modifier": {
+            "applies_to_keyword": "Rubric Marines"
+          }
+        },
+        {
+          "type": "deep-strike",
+          "target": "unit",
+          "modifier": {
+            "applies_to_keyword": "Scarab Occult Terminators",
+            "placement": "wholly-within-flow-of-magic",
+            "min_horizontal_distance_from_enemy": 6
+          }
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "any-on-battlefield",
+      "duration": "one-use"
     },
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "activated",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "[APPROX] Reinforcements step: a Rubric Marines unit in Strategic Reserves gains Deep Strike; a Scarab Occult Terminators unit may instead arrive via Deep Strike anywhere wholly within your army's Flow of Magic and more than 6\" horizontally from enemy models. The restriction that a Scarab Occult Terminators unit so deployed cannot charge that turn is not modeled."
   },
   {
     "ability_id": "scouring-warpflame-hexwarp-thrallband",
@@ -4214,18 +4562,37 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "keyword-grant",
+          "target": "unit",
+          "modifier": {
+            "keywords": [
+              "Ignores Cover"
+            ],
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "unit-tag",
+          "target": "target",
+          "modifier": {
+            "tag": "cannot-benefit-from-cover",
+            "clears_on": "turn-rollover"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "phase"
     },
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "activated",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Shooting phase: until end of phase the targeted Thousand Sons Psyker unit's ranged weapons gain [IGNORES COVER]; after it shoots, one enemy unit it hit cannot have the Benefit of Cover until end of phase."
   },
   {
     "ability_id": "kaleidoscopic-tempest-hexwarp-thrallband",
@@ -4237,18 +4604,43 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "ability-grant",
+          "target": "unit",
+          "modifier": {
+            "ability_id": "stealth"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "faction-rule-active",
+            "parameters": {
+              "rule": "flow-of-magic",
+              "scope": "wholly-within"
+            }
+          },
+          "effect": {
+            "type": "ability-grant",
+            "target": "unit",
+            "modifier": {
+              "ability_id": "benefit-of-cover"
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "phase"
     },
     "unit_ids": [],
     "ability_type": "stratagem",
     "behavior": "reactive",
-    "detachment_id": "hexwarp-thrallband"
+    "detachment_id": "hexwarp-thrallband",
+    "community_notes": "Opponent's Shooting phase, after the enemy selects targets: until end of phase the targeted Thousand Sons Psyker unit has the Stealth ability, and while wholly within your army's Flow of Magic it has the Benefit of Cover against each attack that targets it."
   },
   {
     "ability_id": "damaged-1-6-wounds-remaining",
@@ -4260,19 +4652,33 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "wounds-remaining-at-or-below",
+        "parameters": {
+          "threshold": 6
+        }
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "self",
+        "modifier": {
+          "roll": "hit",
+          "operation": "subtract",
+          "value": 1
+        }
+      }
     },
     "scope": {
-      "range": "unit",
+      "range": "self",
       "duration": "permanent"
     },
     "unit_ids": [
       "defiler"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "Damaged profile: while this model has 1-6 wounds remaining, subtract 1 from its Hit rolls."
   },
   {
     "ability_id": "infernal-pacts",
@@ -4290,15 +4696,34 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "invulnerable-save",
+          "target": "friendly-within-aura",
+          "modifier": {
+            "invuln_sv": 4,
+            "vs": "ranged",
+            "aura_source_keyword": "Thousand Sons Psyker",
+            "aura_target_keyword": "Scintillating Legions"
+          }
+        },
+        {
+          "type": "ability-grant",
+          "target": "friendly-within-aura",
+          "modifier": {
+            "ability_id": "cabal-of-sorcerers",
+            "aura_source_keyword": "Scintillating Legions Psyker",
+            "aura_target_keyword": "Thousand Sons"
+          }
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
+      "range": "aura-6",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Two granted 6\" auras: a Scintillating Legions unit within range of a friendly Thousand Sons Psyker has a 4+ invulnerable save against ranged attacks; a Thousand Sons unit within range of a friendly Scintillating Legions Psyker gains the Cabal of Sorcerers ability. The 'visible to' line-of-sight requirement on each aura is not modeled."
   },
   {
     "ability_id": "warpfire-infusion",
@@ -4316,15 +4741,92 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "warpfire-infusion",
+      "options": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "unit-within-range-of",
+            "parameters": {
+              "keyword": "Thousand Sons Psyker",
+              "owner": "friendly",
+              "range": 6
+            }
+          },
+          "effect": {
+            "type": "sequence",
+            "steps": [
+              {
+                "type": "re-roll",
+                "target": "self",
+                "modifier": {
+                  "roll": "hit",
+                  "subset": "all-failures",
+                  "count": 1
+                }
+              },
+              {
+                "type": "re-roll",
+                "target": "self",
+                "modifier": {
+                  "roll": "wound",
+                  "subset": "all-failures",
+                  "count": 1
+                }
+              },
+              {
+                "type": "re-roll",
+                "target": "self",
+                "modifier": {
+                  "roll": "damage",
+                  "subset": "all-failures",
+                  "count": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "choice",
+          "choice_label": "single-reroll",
+          "options": [
+            {
+              "type": "re-roll",
+              "target": "self",
+              "modifier": {
+                "roll": "hit",
+                "subset": "all-failures",
+                "count": 1
+              }
+            },
+            {
+              "type": "re-roll",
+              "target": "self",
+              "modifier": {
+                "roll": "wound",
+                "subset": "all-failures",
+                "count": 1
+              }
+            },
+            {
+              "type": "re-roll",
+              "target": "self",
+              "modifier": {
+                "roll": "damage",
+                "subset": "all-failures",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
+      "range": "any-on-battlefield",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] When a Thousand Sons Vehicle is selected to shoot or fight: if within 6\" of a friendly Thousand Sons Psyker model it may re-roll one Hit, one Wound and one Damage roll, otherwise one of those three. The secondary clause (a Deadly Demise Vehicle destroyed within 6\" of a friendly Thousand Sons Psyker inflicts its mortal wounds on a 5+ instead of only a 6) is not modeled."
   },
   {
     "ability_id": "kindred-sorcery",
@@ -4342,15 +4844,50 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "kindred-sorcery",
+      "options": [
+        {
+          "type": "stat-modifier",
+          "target": "all-friendly",
+          "modifier": {
+            "stat": "Range",
+            "operation": "add",
+            "value": 6,
+            "weapon_keyword": "Psychic",
+            "weapon_type": "ranged",
+            "choice_name": "Imbued Manifestation"
+          }
+        },
+        {
+          "type": "roll-modifier",
+          "target": "all-friendly",
+          "modifier": {
+            "roll": "wound",
+            "operation": "add",
+            "value": 1,
+            "weapon_keyword": "Psychic",
+            "choice_name": "Psychic Maelstrom"
+          }
+        },
+        {
+          "type": "keyword-grant",
+          "target": "all-friendly",
+          "modifier": {
+            "keywords": [
+              "Devastating Wounds"
+            ],
+            "weapon_keyword": "Psychic",
+            "choice_name": "Wrath of the Immaterium"
+          }
+        }
+      ]
     },
     "scope": {
-      "range": "unit",
-      "duration": "permanent"
+      "range": "any-on-battlefield",
+      "duration": "until-next-command-phase"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "Command phase: select one effect for Thousand Sons models until the start of your next Command phase — +6\" Range to ranged Psychic weapons, +1 to Wound rolls for Psychic-weapon attacks, or [DEVASTATING WOUNDS] on Psychic weapons. Each of the three may be selected only once per battle (the per-battle selection limit is not modeled structurally)."
   },
   {
     "ability_id": "warpmeld-sacrifice",
@@ -4368,15 +4905,60 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "choice",
+      "choice_label": "warpmeld-sacrifice",
+      "options": [
+        {
+          "type": "sequence",
+          "steps": [
+            {
+              "type": "roll-modifier",
+              "target": "attacker",
+              "modifier": {
+                "roll": "wound",
+                "operation": "subtract",
+                "value": 1
+              }
+            },
+            {
+              "type": "mortal-wounds",
+              "target": "self",
+              "modifier": {
+                "count": "D3",
+                "timing": "end-of-phase"
+              }
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "steps": [
+            {
+              "type": "roll-modifier",
+              "target": "self",
+              "modifier": {
+                "roll": "wound",
+                "operation": "add",
+                "value": 1
+              }
+            },
+            {
+              "type": "mortal-wounds",
+              "target": "self",
+              "modifier": {
+                "count": "D3",
+                "timing": "end-of-phase"
+              }
+            }
+          ]
+        }
+      ]
     },
     "scope": {
       "range": "unit",
-      "duration": "permanent"
+      "duration": "phase"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "Tzeentch Mutant Infantry/Mounted units only. Defensively (when targeted) subtract 1 from Wound rolls against the unit; offensively (when it attacks) add 1 to its Wound rolls. Either way the unit suffers D3 mortal wounds at the end of the phase."
   },
   {
     "ability_id": "all-is-dust",
@@ -4394,14 +4976,28 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "attack-is-type",
+        "parameters": {
+          "unmodified_damage": 1
+        }
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "defender",
+        "modifier": {
+          "roll": "save",
+          "operation": "add",
+          "value": 1,
+          "save_type": "armour"
+        }
+      }
     },
     "scope": {
-      "range": "unit",
+      "range": "any-on-battlefield",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "Each time an attack with an unmodified Damage characteristic of 1 is allocated to a friendly RUBRICAE model, add 1 to the armour saving throw made against that attack."
   }
 ]
