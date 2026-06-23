@@ -239,9 +239,12 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "re-roll",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "roll": "reanimation",
+        "subset": "all-failures"
+      }
     },
     "scope": {
       "range": "unit",
@@ -252,7 +255,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "Models the rule as a re-roll of this unit's Reanimation Protocols dice."
   },
   {
     "ability_id": "scouts-8",
@@ -345,9 +348,23 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "select-units",
+      "selector": {
+        "max_count": 1,
+        "keywords": [
+          "canoptek"
+        ],
+        "owner": "friendly"
+      },
+      "effect": {
+        "type": "stat-modifier",
+        "target": "unit",
+        "modifier": {
+          "stat": "WS",
+          "operation": "improve",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -358,7 +375,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Models the Fight-phase buff as Weapon Skill +1 on one selected friendly CANOPTEK unit; the 3\" selection range and until-end-of-phase duration are not encoded in the effect."
   },
   {
     "ability_id": "leader",
@@ -1787,9 +1804,20 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "aura",
+      "target": "friendly-within-aura",
+      "modifier": {
+        "range": 3,
+        "effect": {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "reanimation",
+            "operation": "add",
+            "value": "D3"
+          }
+        }
+      }
     },
     "scope": {
       "range": "unit",
@@ -1800,7 +1828,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Models the 3\" aura granting friendly NECRONS units an additional D3 wounds reanimated as a reanimation stat add of D3 within the aura."
   },
   {
     "ability_id": "deadly-demise-1",
@@ -3136,9 +3164,26 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "target",
+          "modifier": {
+            "stat": "M",
+            "operation": "subtract",
+            "value": 2
+          }
+        },
+        {
+          "type": "charge-roll-modifier",
+          "target": "target",
+          "modifier": {
+            "operation": "subtract",
+            "value": 2
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
@@ -3149,7 +3194,7 @@
     ],
     "ability_type": "unit",
     "behavior": "passive",
-    "community_notes": "auto-generated stub — needs manual authoring (source: 10e Datasheets_abilities; rules text omitted for IP)"
+    "community_notes": "[APPROX] Models the pin as Move -2 and Charge-roll -2 on one selected enemy unit; the 18\"/visibility selection and until-next-Movement-phase duration are not encoded."
   },
   {
     "ability_id": "obelisk-node-control",
@@ -4205,9 +4250,31 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "dice-gated",
+      "dice": "D6",
+      "threshold": 2,
+      "comparison": "gte",
+      "on_success": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "mortal-wounds",
+            "target": "defender",
+            "modifier": {
+              "count": "d3"
+            }
+          },
+          {
+            "type": "resurrection",
+            "target": "self",
+            "modifier": {
+              "type": "self-repair",
+              "amount": "d3"
+            }
+          }
+        ]
+      },
+      "on_fail": null
     },
     "scope": {
       "range": "unit",
@@ -4217,7 +4284,8 @@
       "ctan-shard-of-the-void-dragon"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "[APPROX] Models the D6 2+ gate dealing D3 mortal wounds to a selected enemy VEHICLE; the bearer's self-repair (regaining wounds equal to the mortal damage inflicted) is represented as a resurrection step, and the 12\" selection is not encoded."
   },
   {
     "ability_id": "grand-illusion",
@@ -4229,9 +4297,13 @@
     },
     "version": "2025-q3",
     "effect": {
-      "type": "stat-modifier",
+      "type": "movement-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "move_type": "redeploy",
+        "to_reserves": true,
+        "max_units": 3
+      }
     },
     "scope": {
       "range": "unit",
@@ -4241,7 +4313,8 @@
       "ctan-shard-of-the-deceiver"
     ],
     "ability_type": "unit",
-    "behavior": "passive"
+    "behavior": "passive",
+    "community_notes": "Models the post-deployment redeploy of up to three NECRONS units, with the option to place them into Strategic Reserves."
   },
   {
     "ability_id": "transdimensional-displacement",
@@ -4448,14 +4521,18 @@
     "ability_type": "stratagem",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "objective-control-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "operation": "add",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the stratagem as Objective Control +1 on the target unit."
   },
   {
     "ability_id": "will-of-the-conqueror-hand-of-the-dynasty",
@@ -4473,14 +4550,17 @@
     "ability_type": "stratagem",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "objective-control-modifier",
+      "target": "self",
+      "modifier": {
+        "sticky": true
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models securing the controlled objective as a sticky objective-control grant."
   },
   {
     "ability_id": "nanosaturation-hand-of-the-dynasty",
@@ -4498,14 +4578,17 @@
     "ability_type": "stratagem",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "ability-grant",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "grant_type": "reactive-snap-shooting"
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "[APPROX] Models the stratagem as granting the unit a reactive shooting action in the opponent's Shooting phase; the snap-shooting hit penalty and the restriction to fire only at the enemy unit that shot are not numerically modeled."
   },
   {
     "ability_id": "enlivened-sentinels-hand-of-the-dynasty",
@@ -4523,14 +4606,18 @@
     "ability_type": "enhancement",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "movement-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "move_type": "scout",
+        "distance": 5
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the enhancement as granting Scouts 5\"."
   },
   {
     "ability_id": "tools-of-dominion-hand-of-the-dynasty",
@@ -4548,14 +4635,20 @@
     "ability_type": "enhancement",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "keyword-grant",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "keywords": [
+          "Rapid Fire 1"
+        ],
+        "weapon_type": "ranged"
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the enhancement as granting [RAPID FIRE 1] to the unit's ranged weapons."
   },
   {
     "ability_id": "omnilocked-strafing-skyshroud-spearhead",
@@ -4573,14 +4666,19 @@
     "ability_type": "stratagem",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "fallback-and-act",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "acts": [
+          "shoot"
+        ]
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the stratagem as letting the unit shoot after falling back."
   },
   {
     "ability_id": "swift-as-death-skyshroud-spearhead",
@@ -4598,14 +4696,18 @@
     "ability_type": "stratagem",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "movement-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "move_type": "normal",
+        "distance": "D3+3"
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the reactive D3+3\" normal move granted by the stratagem."
   },
   {
     "ability_id": "evasive-protocols-skyshroud-spearhead",
@@ -4623,14 +4725,31 @@
     "ability_type": "stratagem",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "attack-stat-compare",
+        "parameters": {
+          "attacker_stat": "S",
+          "comparison": "greater-than",
+          "target_stat": "T"
+        }
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "attacker",
+        "modifier": {
+          "roll": "wound",
+          "operation": "subtract",
+          "value": 1,
+          "weapon_type": "ranged"
+        }
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the stratagem as -1 to wound for incoming ranged attacks whose Strength exceeds the unit's Toughness."
   },
   {
     "ability_id": "recursive-reanimation-skyshroud-spearhead",
@@ -4648,14 +4767,19 @@
     "ability_type": "enhancement",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "roll-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "roll": "reanimation",
+        "operation": "add",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the enhancement as +1 to this unit's Reanimation Protocols roll."
   },
   {
     "ability_id": "deepening-madness-skyshroud-spearhead",
@@ -4673,14 +4797,20 @@
     "ability_type": "enhancement",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "keyword-grant",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "keywords": [
+          "Assault"
+        ],
+        "weapon_type": "ranged"
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the enhancement as granting [ASSAULT] to the unit's ranged weapons."
   },
   {
     "ability_id": "subsurface-quantumweave-the-phaerons-armoury",
@@ -4699,13 +4829,19 @@
     "behavior": "passive",
     "effect": {
       "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "target": "attacker",
+      "modifier": {
+        "stat": "AP",
+        "operation": "set",
+        "value": 1,
+        "incoming": true
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "[APPROX] Models the rule as capping at 1 the Armour Penetration of attacks targeting the unit; the limited duration (it lapses once the attacking enemy has resolved its attacks) is not encoded."
   },
   {
     "ability_id": "particle-pulse-the-phaerons-armoury",
@@ -4724,13 +4860,18 @@
     "behavior": "passive",
     "effect": {
       "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "target": "target",
+      "modifier": {
+        "stat": "detection",
+        "operation": "add",
+        "value": 3
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "[APPROX] Models the +3\" detection-range debuff on a selected enemy unit as a detection stat add; the underlying detection mechanic and the 12\"/visibility selection are not fully modeled."
   },
   {
     "ability_id": "cosmic-storm-the-phaerons-armoury",
@@ -4750,12 +4891,18 @@
     "effect": {
       "type": "stat-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "stat": "AP",
+        "operation": "improve",
+        "value": 1,
+        "weapon_name": "Tesla Sphere"
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the stratagem as +1 Armour Penetration for the unit's Tesla Sphere weapons."
   },
   {
     "ability_id": "prelocational-optimiser-the-phaerons-armoury",
@@ -4773,14 +4920,42 @@
     "ability_type": "enhancement",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "made-ingress-move-this-turn"
+      },
+      "effect": {
+        "type": "choice",
+        "choice_label": "weapon ability",
+        "options": [
+          {
+            "type": "keyword-grant",
+            "target": "unit",
+            "modifier": {
+              "keywords": [
+                "Lethal Hits"
+              ],
+              "weapon_type": "ranged"
+            }
+          },
+          {
+            "type": "keyword-grant",
+            "target": "unit",
+            "modifier": {
+              "keywords": [
+                "Sustained Hits 1"
+              ],
+              "weapon_type": "ranged"
+            }
+          }
+        ]
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "[APPROX] Conditioned on the bearer having arrived via a deep-strike-style ingress this turn (the Monolith Eternity Gate set-up); grants a choice of [LETHAL HITS] or [SUSTAINED HITS 1] on ranged weapons."
   },
   {
     "ability_id": "mortality-shroud-aura-the-phaerons-armoury",
@@ -4798,14 +4973,23 @@
     "ability_type": "enhancement",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "unit-below-starting-strength"
+      },
+      "effect": {
+        "type": "leadership-modifier",
+        "target": "enemy-within-aura",
+        "modifier": {
+          "test": "battle-shock"
+        }
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
-    }
+    },
+    "community_notes": "Models the aura as forcing Battle-shock tests on enemy units that are below starting strength."
   },
   {
     "ability_id": "technosorcerous-augmentations",
@@ -4823,15 +5007,81 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "keyword-grant",
+          "target": "unit",
+          "modifier": {
+            "keywords": [
+              "Assault"
+            ],
+            "weapon_type": "ranged"
+          }
+        },
+        {
+          "type": "choice",
+          "choice_label": "weapon ability",
+          "options": [
+            {
+              "type": "keyword-grant",
+              "target": "unit",
+              "modifier": {
+                "keywords": [
+                  "Anti-Infantry 3+"
+                ],
+                "weapon_type": "ranged"
+              }
+            },
+            {
+              "type": "keyword-grant",
+              "target": "unit",
+              "modifier": {
+                "keywords": [
+                  "Anti-Mounted 4+"
+                ],
+                "weapon_type": "ranged"
+              }
+            },
+            {
+              "type": "keyword-grant",
+              "target": "unit",
+              "modifier": {
+                "keywords": [
+                  "Assault"
+                ],
+                "weapon_type": "ranged"
+              }
+            },
+            {
+              "type": "keyword-grant",
+              "target": "unit",
+              "modifier": {
+                "keywords": [
+                  "Heavy"
+                ],
+                "weapon_type": "ranged"
+              }
+            },
+            {
+              "type": "keyword-grant",
+              "target": "unit",
+              "modifier": {
+                "keywords": [
+                  "Ignores Cover"
+                ],
+                "weapon_type": "ranged"
+              }
+            }
+          ]
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "Models the always-on [ASSAULT] on CRYPTEK ranged weapons plus the per-activation choice of [ANTI-INFANTRY 3+], [ANTI-MOUNTED 4+], [ASSAULT], [HEAVY] or [IGNORES COVER]."
   },
   {
     "ability_id": "relentless-onslaught",
@@ -4849,15 +5099,40 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "within-range-of-objective"
+          },
+          "effect": {
+            "type": "roll-modifier",
+            "target": "unit",
+            "modifier": {
+              "roll": "hit",
+              "operation": "add",
+              "value": 1
+            }
+          }
+        },
+        {
+          "type": "keyword-grant",
+          "target": "unit",
+          "modifier": {
+            "keywords": [
+              "Assault"
+            ],
+            "weapon_type": "ranged"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models +1 to Hit when the target is within range of an objective, plus [ASSAULT] on NECRONS VEHICLE/MOUNTED ranged weapons; the MONSTER/TITANIC keyword exclusions are not encoded."
   },
   {
     "ability_id": "cold-fervour",
@@ -4875,15 +5150,44 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "S",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "units-destroyed",
+            "parameters": {
+              "side": "enemy",
+              "window": "this-turn",
+              "count_min": 1
+            }
+          },
+          "effect": {
+            "type": "stat-modifier",
+            "target": "all-friendly",
+            "modifier": {
+              "stat": "S",
+              "operation": "add",
+              "value": 2
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models the always-on +2 Strength for DESTROYER CULT weapons plus a conditional +2 Strength to other friendly NECRONS weapons once an enemy unit has been destroyed; the once-per-turn timing and the DESTROYER CULT/MONSTER/TITANIC exclusions on the second buff are simplified."
   },
   {
     "ability_id": "annihilation-protocol",
@@ -4901,15 +5205,41 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "re-roll",
+          "target": "unit",
+          "modifier": {
+            "roll": "charge",
+            "subset": "all-failures"
+          }
+        },
+        {
+          "type": "charge-roll-modifier",
+          "target": "unit",
+          "modifier": {
+            "operation": "add",
+            "value": 1
+          }
+        },
+        {
+          "type": "stat-modifier",
+          "target": "unit",
+          "modifier": {
+            "stat": "AP",
+            "operation": "improve",
+            "value": 1,
+            "weapon_type": "ranged"
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models a Charge-roll re-roll, a +1 to the Charge roll, and +1 Armour Penetration on ranged attacks; the 'target Below Half-strength' and 'closest eligible target' conditions are not encoded."
   },
   {
     "ability_id": "hyperphasing",
@@ -4927,15 +5257,19 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "movement-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "move_type": "redeploy",
+        "to_reserves": true,
+        "max_units": 3
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models removing selected NECRONS units to Strategic Reserves; the per-battle-size maximum (1/2/3) is modeled as up to 3 and the not-in-Engagement-Range restriction is not encoded."
   },
   {
     "ability_id": "cosmic-distortion",
@@ -4953,15 +5287,26 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "aura",
+      "target": "enemy-within-aura",
+      "modifier": {
+        "range": 6,
+        "effect": {
+          "type": "stat-modifier",
+          "target": "target",
+          "modifier": {
+            "stat": "AP",
+            "operation": "improve",
+            "value": 1
+          }
+        }
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models only the core Distortion Fields aura: enemy units within 6\" suffer +1 Armour Penetration from attacks targeting them. The optional self-inflicted mortal wounds to extend the aura to 9\" and the per-C'TAN sub-abilities (Lord of Deceit, Nightbringer, Void Dragon, Transcendent set-up) are not modeled."
   },
   {
     "ability_id": "worthy-foes",
@@ -4979,15 +5324,19 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
+      "type": "roll-modifier",
       "target": "unit",
-      "modifier": {}
+      "modifier": {
+        "roll": "wound",
+        "operation": "add",
+        "value": 1
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models +1 to the Wound roll against the selected enemy unit; the Command-phase target selection and the NOBLE/LYCHGUARD/TRIARCH unit scoping are not encoded."
   },
   {
     "ability_id": "power-matrix",
@@ -5005,15 +5354,40 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "sequence",
+      "steps": [
+        {
+          "type": "re-roll",
+          "target": "unit",
+          "modifier": {
+            "roll": "hit",
+            "subset": "ones"
+          }
+        },
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "territory-control",
+            "parameters": {
+              "territory": "friendly"
+            }
+          },
+          "effect": {
+            "type": "re-roll",
+            "target": "unit",
+            "modifier": {
+              "roll": "hit",
+              "subset": "all-failures"
+            }
+          }
+        }
+      ]
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "[APPROX] Models the baseline re-roll of Hit rolls of 1, upgraded to re-rolling all failed Hit rolls when within friendly territory; the precise Power Matrix zones (deployment zone, and No Man's Land / opponent's deployment zone when controlling half the objectives there) are approximated by a territory-control condition."
   },
   {
     "ability_id": "command-protocols",
@@ -5031,14 +5405,24 @@
     "ability_type": "detachment",
     "behavior": "passive",
     "effect": {
-      "type": "stat-modifier",
-      "target": "unit",
-      "modifier": {}
+      "type": "conditional",
+      "condition": {
+        "type": "is-attached"
+      },
+      "effect": {
+        "type": "roll-modifier",
+        "target": "unit",
+        "modifier": {
+          "roll": "hit",
+          "operation": "add",
+          "value": 1
+        }
+      }
     },
     "scope": {
       "range": "unit",
       "duration": "permanent"
     },
-    "community_notes": "[APPROX] DSL stub — detachment rule; mechanics pending authoring. Full rule in raw-text store."
+    "community_notes": "Models +1 to Hit while a NECRONS CHARACTER is leading the unit."
   }
 ]
